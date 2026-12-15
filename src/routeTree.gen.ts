@@ -10,33 +10,255 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as FiyatlarRouteImport } from './routes/fiyatlar'
+import { Route as GirisRouteImport } from './routes/giris'
+import { Route as KioskRouteImport } from './routes/kiosk'
+import { Route as OzelliklerRouteImport } from './routes/ozellikler'
+import { Route as PanelRouteImport } from './routes/panel'
+import { Route as YonetimRouteImport } from './routes/yonetim'
+import { Route as PanelIndexRouteImport } from './routes/panel.index'
+import { Route as PanelAyarlarRouteImport } from './routes/panel.ayarlar'
+import { Route as PanelCalisanlarRouteImport } from './routes/panel.calisanlar'
+import { Route as PanelEklentilerRouteImport } from './routes/panel.eklentiler'
+import { Route as PanelOnaylarRouteImport } from './routes/panel.onaylar'
+import { Route as PanelPuantajRouteImport } from './routes/panel.puantaj'
+import { Route as PanelQrNoktalariRouteImport } from './routes/panel.qr-noktalari'
+import { Route as PanelRaporlarRouteImport } from './routes/panel.raporlar'
+import { Route as PanelVardiyalarRouteImport } from './routes/panel.vardiyalar'
+import { Route as YonetimIndexRouteImport } from './routes/yonetim.index'
+import { Route as YonetimOdemelerRouteImport } from './routes/yonetim.odemeler'
+import { Route as YonetimPaketlerRouteImport } from './routes/yonetim.paketler'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const FiyatlarRoute = FiyatlarRouteImport.update({
+  id: '/fiyatlar',
+  path: '/fiyatlar',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GirisRoute = GirisRouteImport.update({
+  id: '/giris',
+  path: '/giris',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const KioskRoute = KioskRouteImport.update({
+  id: '/kiosk',
+  path: '/kiosk',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OzelliklerRoute = OzelliklerRouteImport.update({
+  id: '/ozellikler',
+  path: '/ozellikler',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PanelRoute = PanelRouteImport.update({
+  id: '/panel',
+  path: '/panel',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const YonetimRoute = YonetimRouteImport.update({
+  id: '/yonetim',
+  path: '/yonetim',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PanelIndexRoute = PanelIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => PanelRoute,
+} as any)
+const PanelAyarlarRoute = PanelAyarlarRouteImport.update({
+  id: '/ayarlar',
+  path: '/ayarlar',
+  getParentRoute: () => PanelRoute,
+} as any)
+const PanelCalisanlarRoute = PanelCalisanlarRouteImport.update({
+  id: '/calisanlar',
+  path: '/calisanlar',
+  getParentRoute: () => PanelRoute,
+} as any)
+const PanelEklentilerRoute = PanelEklentilerRouteImport.update({
+  id: '/eklentiler',
+  path: '/eklentiler',
+  getParentRoute: () => PanelRoute,
+} as any)
+const PanelOnaylarRoute = PanelOnaylarRouteImport.update({
+  id: '/onaylar',
+  path: '/onaylar',
+  getParentRoute: () => PanelRoute,
+} as any)
+const PanelPuantajRoute = PanelPuantajRouteImport.update({
+  id: '/puantaj',
+  path: '/puantaj',
+  getParentRoute: () => PanelRoute,
+} as any)
+const PanelQrNoktalariRoute = PanelQrNoktalariRouteImport.update({
+  id: '/qr-noktalari',
+  path: '/qr-noktalari',
+  getParentRoute: () => PanelRoute,
+} as any)
+const PanelRaporlarRoute = PanelRaporlarRouteImport.update({
+  id: '/raporlar',
+  path: '/raporlar',
+  getParentRoute: () => PanelRoute,
+} as any)
+const PanelVardiyalarRoute = PanelVardiyalarRouteImport.update({
+  id: '/vardiyalar',
+  path: '/vardiyalar',
+  getParentRoute: () => PanelRoute,
+} as any)
+const YonetimIndexRoute = YonetimIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => YonetimRoute,
+} as any)
+const YonetimOdemelerRoute = YonetimOdemelerRouteImport.update({
+  id: '/odemeler',
+  path: '/odemeler',
+  getParentRoute: () => YonetimRoute,
+} as any)
+const YonetimPaketlerRoute = YonetimPaketlerRouteImport.update({
+  id: '/paketler',
+  path: '/paketler',
+  getParentRoute: () => YonetimRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/fiyatlar': typeof FiyatlarRoute
+  '/giris': typeof GirisRoute
+  '/kiosk': typeof KioskRoute
+  '/ozellikler': typeof OzelliklerRoute
+  '/panel': typeof PanelRouteWithChildren
+  '/yonetim': typeof YonetimRouteWithChildren
+  '/panel/ayarlar': typeof PanelAyarlarRoute
+  '/panel/calisanlar': typeof PanelCalisanlarRoute
+  '/panel/eklentiler': typeof PanelEklentilerRoute
+  '/panel/onaylar': typeof PanelOnaylarRoute
+  '/panel/puantaj': typeof PanelPuantajRoute
+  '/panel/qr-noktalari': typeof PanelQrNoktalariRoute
+  '/panel/raporlar': typeof PanelRaporlarRoute
+  '/panel/vardiyalar': typeof PanelVardiyalarRoute
+  '/yonetim/odemeler': typeof YonetimOdemelerRoute
+  '/yonetim/paketler': typeof YonetimPaketlerRoute
+  '/panel/': typeof PanelIndexRoute
+  '/yonetim/': typeof YonetimIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/fiyatlar': typeof FiyatlarRoute
+  '/giris': typeof GirisRoute
+  '/kiosk': typeof KioskRoute
+  '/ozellikler': typeof OzelliklerRoute
+  '/panel/ayarlar': typeof PanelAyarlarRoute
+  '/panel/calisanlar': typeof PanelCalisanlarRoute
+  '/panel/eklentiler': typeof PanelEklentilerRoute
+  '/panel/onaylar': typeof PanelOnaylarRoute
+  '/panel/puantaj': typeof PanelPuantajRoute
+  '/panel/qr-noktalari': typeof PanelQrNoktalariRoute
+  '/panel/raporlar': typeof PanelRaporlarRoute
+  '/panel/vardiyalar': typeof PanelVardiyalarRoute
+  '/yonetim/odemeler': typeof YonetimOdemelerRoute
+  '/yonetim/paketler': typeof YonetimPaketlerRoute
+  '/panel': typeof PanelIndexRoute
+  '/yonetim': typeof YonetimIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/fiyatlar': typeof FiyatlarRoute
+  '/giris': typeof GirisRoute
+  '/kiosk': typeof KioskRoute
+  '/ozellikler': typeof OzelliklerRoute
+  '/panel': typeof PanelRouteWithChildren
+  '/yonetim': typeof YonetimRouteWithChildren
+  '/panel/ayarlar': typeof PanelAyarlarRoute
+  '/panel/calisanlar': typeof PanelCalisanlarRoute
+  '/panel/eklentiler': typeof PanelEklentilerRoute
+  '/panel/onaylar': typeof PanelOnaylarRoute
+  '/panel/puantaj': typeof PanelPuantajRoute
+  '/panel/qr-noktalari': typeof PanelQrNoktalariRoute
+  '/panel/raporlar': typeof PanelRaporlarRoute
+  '/panel/vardiyalar': typeof PanelVardiyalarRoute
+  '/yonetim/odemeler': typeof YonetimOdemelerRoute
+  '/yonetim/paketler': typeof YonetimPaketlerRoute
+  '/panel/': typeof PanelIndexRoute
+  '/yonetim/': typeof YonetimIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/fiyatlar'
+    | '/giris'
+    | '/kiosk'
+    | '/ozellikler'
+    | '/panel'
+    | '/yonetim'
+    | '/panel/ayarlar'
+    | '/panel/calisanlar'
+    | '/panel/eklentiler'
+    | '/panel/onaylar'
+    | '/panel/puantaj'
+    | '/panel/qr-noktalari'
+    | '/panel/raporlar'
+    | '/panel/vardiyalar'
+    | '/yonetim/odemeler'
+    | '/yonetim/paketler'
+    | '/panel/'
+    | '/yonetim/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/fiyatlar'
+    | '/giris'
+    | '/kiosk'
+    | '/ozellikler'
+    | '/panel/ayarlar'
+    | '/panel/calisanlar'
+    | '/panel/eklentiler'
+    | '/panel/onaylar'
+    | '/panel/puantaj'
+    | '/panel/qr-noktalari'
+    | '/panel/raporlar'
+    | '/panel/vardiyalar'
+    | '/yonetim/odemeler'
+    | '/yonetim/paketler'
+    | '/panel'
+    | '/yonetim'
+  id:
+    | '__root__'
+    | '/'
+    | '/fiyatlar'
+    | '/giris'
+    | '/kiosk'
+    | '/ozellikler'
+    | '/panel'
+    | '/yonetim'
+    | '/panel/ayarlar'
+    | '/panel/calisanlar'
+    | '/panel/eklentiler'
+    | '/panel/onaylar'
+    | '/panel/puantaj'
+    | '/panel/qr-noktalari'
+    | '/panel/raporlar'
+    | '/panel/vardiyalar'
+    | '/yonetim/odemeler'
+    | '/yonetim/paketler'
+    | '/panel/'
+    | '/yonetim/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  FiyatlarRoute: typeof FiyatlarRoute
+  GirisRoute: typeof GirisRoute
+  KioskRoute: typeof KioskRoute
+  OzelliklerRoute: typeof OzelliklerRoute
+  PanelRoute: typeof PanelRouteWithChildren
+  YonetimRoute: typeof YonetimRouteWithChildren
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +270,184 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/fiyatlar': {
+      id: '/fiyatlar'
+      path: '/fiyatlar'
+      fullPath: '/fiyatlar'
+      preLoaderRoute: typeof FiyatlarRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/giris': {
+      id: '/giris'
+      path: '/giris'
+      fullPath: '/giris'
+      preLoaderRoute: typeof GirisRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/kiosk': {
+      id: '/kiosk'
+      path: '/kiosk'
+      fullPath: '/kiosk'
+      preLoaderRoute: typeof KioskRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ozellikler': {
+      id: '/ozellikler'
+      path: '/ozellikler'
+      fullPath: '/ozellikler'
+      preLoaderRoute: typeof OzelliklerRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/panel': {
+      id: '/panel'
+      path: '/panel'
+      fullPath: '/panel'
+      preLoaderRoute: typeof PanelRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/yonetim': {
+      id: '/yonetim'
+      path: '/yonetim'
+      fullPath: '/yonetim'
+      preLoaderRoute: typeof YonetimRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/panel/': {
+      id: '/panel/'
+      path: '/'
+      fullPath: '/panel/'
+      preLoaderRoute: typeof PanelIndexRouteImport
+      parentRoute: typeof PanelRoute
+    }
+    '/panel/ayarlar': {
+      id: '/panel/ayarlar'
+      path: '/ayarlar'
+      fullPath: '/panel/ayarlar'
+      preLoaderRoute: typeof PanelAyarlarRouteImport
+      parentRoute: typeof PanelRoute
+    }
+    '/panel/calisanlar': {
+      id: '/panel/calisanlar'
+      path: '/calisanlar'
+      fullPath: '/panel/calisanlar'
+      preLoaderRoute: typeof PanelCalisanlarRouteImport
+      parentRoute: typeof PanelRoute
+    }
+    '/panel/eklentiler': {
+      id: '/panel/eklentiler'
+      path: '/eklentiler'
+      fullPath: '/panel/eklentiler'
+      preLoaderRoute: typeof PanelEklentilerRouteImport
+      parentRoute: typeof PanelRoute
+    }
+    '/panel/onaylar': {
+      id: '/panel/onaylar'
+      path: '/onaylar'
+      fullPath: '/panel/onaylar'
+      preLoaderRoute: typeof PanelOnaylarRouteImport
+      parentRoute: typeof PanelRoute
+    }
+    '/panel/puantaj': {
+      id: '/panel/puantaj'
+      path: '/puantaj'
+      fullPath: '/panel/puantaj'
+      preLoaderRoute: typeof PanelPuantajRouteImport
+      parentRoute: typeof PanelRoute
+    }
+    '/panel/qr-noktalari': {
+      id: '/panel/qr-noktalari'
+      path: '/qr-noktalari'
+      fullPath: '/panel/qr-noktalari'
+      preLoaderRoute: typeof PanelQrNoktalariRouteImport
+      parentRoute: typeof PanelRoute
+    }
+    '/panel/raporlar': {
+      id: '/panel/raporlar'
+      path: '/raporlar'
+      fullPath: '/panel/raporlar'
+      preLoaderRoute: typeof PanelRaporlarRouteImport
+      parentRoute: typeof PanelRoute
+    }
+    '/panel/vardiyalar': {
+      id: '/panel/vardiyalar'
+      path: '/vardiyalar'
+      fullPath: '/panel/vardiyalar'
+      preLoaderRoute: typeof PanelVardiyalarRouteImport
+      parentRoute: typeof PanelRoute
+    }
+    '/yonetim/': {
+      id: '/yonetim/'
+      path: '/'
+      fullPath: '/yonetim/'
+      preLoaderRoute: typeof YonetimIndexRouteImport
+      parentRoute: typeof YonetimRoute
+    }
+    '/yonetim/odemeler': {
+      id: '/yonetim/odemeler'
+      path: '/odemeler'
+      fullPath: '/yonetim/odemeler'
+      preLoaderRoute: typeof YonetimOdemelerRouteImport
+      parentRoute: typeof YonetimRoute
+    }
+    '/yonetim/paketler': {
+      id: '/yonetim/paketler'
+      path: '/paketler'
+      fullPath: '/yonetim/paketler'
+      preLoaderRoute: typeof YonetimPaketlerRouteImport
+      parentRoute: typeof YonetimRoute
+    }
   }
 }
 
+interface PanelRouteChildren {
+  PanelAyarlarRoute: typeof PanelAyarlarRoute
+  PanelCalisanlarRoute: typeof PanelCalisanlarRoute
+  PanelEklentilerRoute: typeof PanelEklentilerRoute
+  PanelOnaylarRoute: typeof PanelOnaylarRoute
+  PanelPuantajRoute: typeof PanelPuantajRoute
+  PanelQrNoktalariRoute: typeof PanelQrNoktalariRoute
+  PanelRaporlarRoute: typeof PanelRaporlarRoute
+  PanelVardiyalarRoute: typeof PanelVardiyalarRoute
+  PanelIndexRoute: typeof PanelIndexRoute
+}
+
+const PanelRouteChildren: PanelRouteChildren = {
+  PanelAyarlarRoute: PanelAyarlarRoute,
+  PanelCalisanlarRoute: PanelCalisanlarRoute,
+  PanelEklentilerRoute: PanelEklentilerRoute,
+  PanelOnaylarRoute: PanelOnaylarRoute,
+  PanelPuantajRoute: PanelPuantajRoute,
+  PanelQrNoktalariRoute: PanelQrNoktalariRoute,
+  PanelRaporlarRoute: PanelRaporlarRoute,
+  PanelVardiyalarRoute: PanelVardiyalarRoute,
+  PanelIndexRoute: PanelIndexRoute,
+}
+
+const PanelRouteWithChildren = PanelRoute._addFileChildren(PanelRouteChildren)
+
+interface YonetimRouteChildren {
+  YonetimOdemelerRoute: typeof YonetimOdemelerRoute
+  YonetimPaketlerRoute: typeof YonetimPaketlerRoute
+  YonetimIndexRoute: typeof YonetimIndexRoute
+}
+
+const YonetimRouteChildren: YonetimRouteChildren = {
+  YonetimOdemelerRoute: YonetimOdemelerRoute,
+  YonetimPaketlerRoute: YonetimPaketlerRoute,
+  YonetimIndexRoute: YonetimIndexRoute,
+}
+
+const YonetimRouteWithChildren =
+  YonetimRoute._addFileChildren(YonetimRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  FiyatlarRoute: FiyatlarRoute,
+  GirisRoute: GirisRoute,
+  KioskRoute: KioskRoute,
+  OzelliklerRoute: OzelliklerRoute,
+  PanelRoute: PanelRouteWithChildren,
+  YonetimRoute: YonetimRouteWithChildren,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

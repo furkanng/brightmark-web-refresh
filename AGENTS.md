@@ -28,3 +28,11 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- Four areas share one app: marketing site (`/`, `/ozellikler`, `/fiyatlar`, `/giris`), company panel (`/panel/*`), super admin (`/yonetim/*`), QR screen (`/kiosk`). Why: each has its own audience and chrome; `panel.tsx` and `yonetim.tsx` are layout routes that render the sidebar shell around `<Outlet />`.
+- All content is sample data in `src/lib/demo-data.ts` and `src/lib/platform-data.ts`, held in memory by `panel-store.tsx` (panel) and `platform-store.tsx` (plans, mounted in `__root.tsx`). Why: the real backend is the user's existing Laravel API, not Lovable Cloud; swap these modules when it is wired up.
+- UI copy is Turkish, plain-language, no technical terms. Why: owners and HR staff are non-technical.
+- Time and attendance maths lives in `src/lib/puantaj.ts` with tests in `src/test/puantaj.test.ts`. Why: one place for lateness and net-time rules.
+- Status colours use the `Tone` component and the `success` / `warning` / `danger-soft` tokens in `src/styles.css`, never raw colour classes.
