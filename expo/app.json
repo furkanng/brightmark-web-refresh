@@ -1,0 +1,33 @@
+{
+  "expo": {
+    "name": "Brightmark Web Refresh",
+    "slug": "p25b1f88827c64d58957aa315d4c91133",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "automatic",
+    "scheme": "p25b1f88827c64d58957aa315d4c91133",
+    "platforms": ["ios", "android", "web"],
+    "ios": {
+      "supportsTablet": false,
+      "requireFullScreen": true,
+      "bundleIdentifier": "app.brightmarkwebrefresh.s8wfvr"
+    },
+    "web": {
+      "bundler": "metro",
+      "output": "single"
+    },
+    "plugins": [
+      "./plugins/lovable-android-min-sdk",
+      "expo-router",
+      "expo-asset",
+      "expo-status-bar",
+      "expo-web-browser",
+      "expo-image",
+      "expo-font"
+    ],
+    "android": {
+      "package": "app.brightmarkwebrefresh.s8wfvr"
+    }
+  }
+}
