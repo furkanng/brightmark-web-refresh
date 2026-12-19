@@ -192,8 +192,8 @@ function CompaniesPage() {
                   className="w-full justify-start"
                   variant="outline"
                   onClick={() => {
-                    toast(`${selected.name} paneli açıldı`, {
-                      description: "Bu oturum işlem kayıtlarına yazılır.",
+                    toast("Örnek firma paneli açılıyor", {
+                      description: "Gerçek firma geçişi ve işlem kaydı henüz bağlı değil.",
                     });
                     void goTo({ to: "/panel" });
                   }}

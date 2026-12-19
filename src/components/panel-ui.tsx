@@ -73,7 +73,7 @@ export function PageHeader({
 
 export function Panel({ className, children }: { className?: string; children: ReactNode }) {
   return (
-    <section className={cn("rounded-2xl border bg-card shadow-soft", className)}>{children}</section>
+    <section className={cn("relative rounded-2xl border bg-card shadow-soft", className)}>{children}</section>
   );
 }
 

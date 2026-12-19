@@ -2,12 +2,14 @@ import { createFileRoute } from "@tanstack/react-router";
 import { WifiOff } from "lucide-react";
 import { QRCodeSVG } from "qrcode.react";
 import { useEffect, useState } from "react";
+import { z } from "zod";
 
 import logo from "@/assets/nova-pdks-mark.png.asset.json";
 import { COMPANY } from "@/lib/demo-data";
 import { pageHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/kiosk")({
+  validateSearch: z.object({ nokta: z.string().optional(), ad: z.string().optional() }),
   head: () => pageHead("QR Ekranı", "Giriş noktasında açık duran, kendiliğinden yenilenen QR kodu."),
   component: KioskPage,
 });
@@ -15,6 +17,7 @@ export const Route = createFileRoute("/kiosk")({
 const ROTATION_SECONDS = 30;
 
 function KioskPage() {
+  const { nokta = "q1", ad = "Ana Giriş" } = Route.useSearch();
   // The clock and the code depend on the device time, so they render only in the browser.
   const [now, setNow] = useState<Date | null>(null);
   const [online, setOnline] = useState(true);
@@ -47,7 +50,7 @@ function KioskPage() {
           </span>
           <div>
             <p className="font-display text-xl leading-tight font-semibold">{COMPANY.name}</p>
-            <p className="text-sm opacity-70">Ana Giriş</p>
+            <p className="text-sm opacity-70">{ad}</p>
           </div>
         </div>
         <p className="font-display text-4xl font-semibold tabular-nums sm:text-5xl" data-testid="kiosk-clock">
@@ -64,7 +67,7 @@ function KioskPage() {
             <div className="mt-8 rounded-[2rem] bg-background p-6 shadow-soft sm:p-8">
               {now ? (
                 <QRCodeSVG
-                  value={`nova-pdks:q1:${windowNo}`}
+                  value={`nova-pdks:${nokta}:${windowNo}`}
                   size={360}
                   className="size-[min(60vw,45vh)] max-h-[420px] max-w-[420px]"
                   data-testid="kiosk-qr"
@@ -95,6 +98,7 @@ function KioskPage() {
           </div>
         )}
       </main>
+      <p className="px-6 pb-4 text-center text-sm opacity-60">Örnek ekran · Gerçek giriş-çıkış kaydı oluşturmaz</p>
     </div>
   );
 }

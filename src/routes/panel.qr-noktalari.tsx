@@ -4,6 +4,7 @@ import { QRCodeSVG } from "qrcode.react";
 import { useState, type FormEvent } from "react";
 import { toast } from "sonner";
 
+import logo from "@/assets/nova-pdks-mark.png.asset.json";
 import { PageHeader, Panel, Tone } from "@/components/panel-ui";
 import {
   AlertDialog,
@@ -29,7 +30,7 @@ import {
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
-import { QR_MODES, type QrMode } from "@/lib/demo-data";
+import { COMPANY, QR_MODES, type QrMode, type QrPoint } from "@/lib/demo-data";
 import { usePanel } from "@/lib/panel-store";
 import { pageHead } from "@/lib/seo";
 
@@ -79,12 +80,10 @@ function QrPointsPage() {
 
             <div className="mt-auto flex flex-wrap gap-2 pt-5">
               {point.mode === "static" ? (
-                <Button variant="outline" size="sm" onClick={() => window.print()}>
-                  Kodu yazdır
-                </Button>
+                <PrintPointDialog point={point} />
               ) : (
                 <Button asChild variant="outline" size="sm">
-                  <Link to="/kiosk">
+                  <Link to="/kiosk" search={{ nokta: point.id, ad: point.name }}>
                     <MonitorSmartphone aria-hidden="true" />
                     Ekranı aç
                   </Link>
@@ -123,6 +122,34 @@ function QrPointsPage() {
         ))}
       </div>
     </>
+  );
+}
+
+function PrintPointDialog({ point }: { point: QrPoint }) {
+  return (
+    <Dialog>
+      <DialogTrigger asChild>
+        <Button variant="outline" size="sm">Kodu yazdır</Button>
+      </DialogTrigger>
+      <DialogContent className="qr-print-dialog sm:max-w-lg">
+        <DialogHeader className="qr-print-controls">
+          <DialogTitle>Kodu yazdır · {point.name}</DialogTitle>
+          <DialogDescription>Bu sayfayı yazdırıp giriş noktasına asabilirsiniz. Kod örnek gösterim içindir.</DialogDescription>
+        </DialogHeader>
+        <section className="qr-print-sheet flex flex-col items-center gap-5 bg-card p-6 text-center text-card-foreground" aria-label={`${point.name} yazdırılacak kod`}>
+          <img src={logo.url} alt="Nova PDKS" width={56} height={56} />
+          <p className="text-lg font-semibold">{COMPANY.name}</p>
+          <h2 className="text-3xl font-semibold">{point.name}</h2>
+          <QRCodeSVG value={`nova-pdks:${point.id}:${point.codeRenewed}`} size={280} marginSize={4} className="h-auto w-full max-w-[280px]" />
+          <p className="text-xl font-medium">Telefonunuzla kodu okutun</p>
+          <p className="text-sm text-muted-foreground">Giriş, çıkış ve mola kaydı için Nova PDKS uygulamasını kullanın.</p>
+          <p className="text-xs text-muted-foreground">Örnek kod · Gerçek kayıt oluşturmaz</p>
+        </section>
+        <DialogFooter className="qr-print-controls">
+          <Button onClick={() => window.print()}>Yazdır</Button>
+        </DialogFooter>
+      </DialogContent>
+    </Dialog>
   );
 }
 

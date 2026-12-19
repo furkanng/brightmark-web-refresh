@@ -11,6 +11,27 @@
 
 @custom-variant dark (&:is(.dark *));
 
+@media print {
+  @page { size: A4 portrait; margin: 15mm; }
+  body { background: var(--card) !important; }
+  body * { visibility: hidden !important; }
+  .qr-print-dialog {
+    position: fixed !important;
+    inset: 0 !important;
+    transform: none !important;
+    translate: none !important;
+    animation: none !important;
+    width: 100% !important;
+    max-width: none !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    display: block !important;
+  }
+  .qr-print-sheet, .qr-print-sheet * { visibility: visible !important; }
+  .qr-print-sheet { break-inside: avoid; }
+  .qr-print-controls, [data-state="open"].fixed.inset-0 { display: none !important; }
+}
+
 /*
  * Design system definition.
  *
