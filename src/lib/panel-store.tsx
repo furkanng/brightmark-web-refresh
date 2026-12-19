@@ -17,6 +17,7 @@ import type { ShiftCode } from "./puantaj";
 
 interface PanelValue {
   employees: Employee[];
+  addEmployee: (employee: Employee) => void;
   updateEmployee: (id: string, patch: Partial<Employee>) => void;
   approvals: Approval[];
   resolveApproval: (id: string) => void;
@@ -43,6 +44,13 @@ export function PanelProvider({ children }: { children: ReactNode }) {
   const [rules, setRules] = useState(RULES);
   const [schedule, setSchedule] = useState(SCHEDULE);
 
+  const addEmployee = useCallback((employee: Employee) => {
+    setEmployees((list) => [...list, employee]);
+    setSchedule((list) => ({
+      ...list,
+      [employee.id]: Array.from({ length: 7 }, () => employee.shift),
+    }));
+  }, []);
   const updateEmployee = useCallback((id: string, patch: Partial<Employee>) => {
     setEmployees((list) => list.map((e) => (e.id === id ? { ...e, ...patch } : e)));
   }, []);
@@ -84,6 +92,7 @@ export function PanelProvider({ children }: { children: ReactNode }) {
   const value = useMemo<PanelValue>(
     () => ({
       employees,
+      addEmployee,
       updateEmployee,
       approvals,
       resolveApproval,
@@ -100,6 +109,7 @@ export function PanelProvider({ children }: { children: ReactNode }) {
     }),
     [
       employees,
+      addEmployee,
       updateEmployee,
       approvals,
       resolveApproval,

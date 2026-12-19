@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { Link, createFileRoute } from "@tanstack/react-router";
 import { Copy, Search, UserPlus } from "lucide-react";
 import { useState } from "react";
 import { toast } from "sonner";
@@ -32,6 +32,7 @@ import {
 } from "@/components/ui/sheet";
 import { COMPANY, DEPARTMENTS } from "@/lib/demo-data";
 import { usePanel } from "@/lib/panel-store";
+import { EmployeeEditor } from "@/components/entity-editors";
 import { SHIFTS } from "@/lib/puantaj";
 import { pageHead } from "@/lib/seo";
 
@@ -66,7 +67,7 @@ function EmployeesPage() {
         e.phone.replaceAll(" ", "").includes(needle.replaceAll(" ", ""))),
   );
   const selected = employees.find((e) => e.id === openId) ?? null;
-  const inviteLink = `novapdks.com/davet/${COMPANY.code}`;
+  const inviteLink = `Örnek davet · Firma kodu: ${COMPANY.code}`;
 
   return (
     <>
@@ -74,44 +75,53 @@ function EmployeesPage() {
         title="Çalışanlar"
         description={`${employees.length} kişi · planınız ${COMPANY.employeeLimit} kişiye kadar izin veriyor.`}
         actions={
-          <Dialog>
-            <DialogTrigger asChild>
-              <Button>
-                <UserPlus aria-hidden="true" />
-                Çalışan davet et
-              </Button>
-            </DialogTrigger>
-            <DialogContent>
-              <DialogHeader>
-                <DialogTitle>Çalışan davet et</DialogTitle>
-                <DialogDescription>
-                  Bağlantıyı WhatsApp ya da SMS ile gönderin. Çalışan uygulamayı açar, firma kodu
-                  kendiliğinden dolar; kod ezberlemesi gerekmez.
-                </DialogDescription>
-              </DialogHeader>
-              <div className="space-y-3">
-                {[
-                  { label: "Davet bağlantısı", value: inviteLink },
-                  { label: "Firma kodu", value: COMPANY.code },
-                ].map((row) => (
-                  <div key={row.label} className="flex items-center gap-3 rounded-xl border bg-muted/50 p-3">
-                    <div className="min-w-0 flex-1">
-                      <p className="text-xs text-muted-foreground">{row.label}</p>
-                      <p className="truncate font-semibold text-foreground">{row.value}</p>
-                    </div>
-                    <Button
-                      variant="outline"
-                      size="sm"
-                      onClick={() => void copy(row.value, `${row.label} kopyalandı`)}
+          <>
+            <EmployeeEditor />
+            <Dialog>
+              <DialogTrigger asChild>
+                <Button>
+                  <UserPlus aria-hidden="true" />
+                  Çalışan davet et
+                </Button>
+              </DialogTrigger>
+              <DialogContent>
+                <DialogHeader>
+                  <DialogTitle>Çalışan davet et</DialogTitle>
+                  <DialogDescription>
+                    Bu ekran örnek daveti gösterir. Gerçek SMS veya WhatsApp mesajı gönderilmez;
+                    gerçek davet bağlantısı Laravel aktarımında oluşturulacak.
+                  </DialogDescription>
+                </DialogHeader>
+                <Button asChild variant="outline">
+                  <Link to="/davet">Davet ekranı örneğini aç</Link>
+                </Button>
+                <div className="space-y-3">
+                  {[
+                    { label: "Davet bağlantısı", value: inviteLink },
+                    { label: "Firma kodu", value: COMPANY.code },
+                  ].map((row) => (
+                    <div
+                      key={row.label}
+                      className="flex items-center gap-3 rounded-xl border bg-muted/50 p-3"
                     >
-                      <Copy aria-hidden="true" />
-                      Kopyala
-                    </Button>
-                  </div>
-                ))}
-              </div>
-            </DialogContent>
-          </Dialog>
+                      <div className="min-w-0 flex-1">
+                        <p className="text-xs text-muted-foreground">{row.label}</p>
+                        <p className="truncate font-semibold text-foreground">{row.value}</p>
+                      </div>
+                      <Button
+                        variant="outline"
+                        size="sm"
+                        onClick={() => void copy(row.value, `${row.label} kopyalandı`)}
+                      >
+                        <Copy aria-hidden="true" />
+                        Kopyala
+                      </Button>
+                    </div>
+                  ))}
+                </div>
+              </DialogContent>
+            </Dialog>
+          </>
         }
       />
 
@@ -155,7 +165,10 @@ function EmployeesPage() {
 
       <div className="mt-4">
         {rows.length === 0 ? (
-          <EmptyState title="Sonuç bulunamadı" text="Aramayı ya da departman seçimini değiştirin." />
+          <EmptyState
+            title="Sonuç bulunamadı"
+            text="Aramayı ya da departman seçimini değiştirin."
+          />
         ) : (
           <Panel className="divide-y">
             {rows.map((e) => (
@@ -178,7 +191,11 @@ function EmployeesPage() {
                   <span className="hidden text-sm text-muted-foreground tabular-nums md:inline">
                     {e.phone}
                   </span>
-                  {e.active ? <PresenceBadge presence={e.presence} /> : <Tone tone="neutral">Pasif</Tone>}
+                  {e.active ? (
+                    <PresenceBadge presence={e.presence} />
+                  ) : (
+                    <Tone tone="neutral">Pasif</Tone>
+                  )}
                 </span>
               </button>
             ))}
@@ -205,10 +222,16 @@ function EmployeesPage() {
                 {[
                   ["Bugün", selected.active ? null : "Pasif"],
                   ["Telefon", selected.phone],
-                  ["Vardiya", `${SHIFTS[selected.shift].label} · ${SHIFTS[selected.shift].hours ?? ""}`],
+                  [
+                    "Vardiya",
+                    `${SHIFTS[selected.shift].label} · ${SHIFTS[selected.shift].hours ?? ""}`,
+                  ],
                   ["İşe başlama", selected.startDate],
                   ["Haftalık çalışma", `${selected.weeklyHours} saat`],
-                  ["Telefon kilidi", selected.deviceBound ? "Bu telefona bağlı" : "Bağlı telefon yok"],
+                  [
+                    "Telefon kilidi",
+                    selected.deviceBound ? "Bu telefona bağlı" : "Bağlı telefon yok",
+                  ],
                 ].map(([label, value]) => (
                   <div key={label} className="flex items-center justify-between gap-4 px-4 py-3">
                     <dt className="text-muted-foreground">{label}</dt>
@@ -219,6 +242,7 @@ function EmployeesPage() {
                 ))}
               </dl>
               <div className="mt-6 space-y-2">
+                <EmployeeEditor employee={selected} />
                 <Button
                   variant="outline"
                   className="w-full justify-start"
@@ -256,7 +280,9 @@ function EmployeesPage() {
                     );
                   }}
                 >
-                  {selected.active ? "Pasife al (giriş yapamaz, kayıtları kalır)" : "Yeniden etkinleştir"}
+                  {selected.active
+                    ? "Pasife al (giriş yapamaz, kayıtları kalır)"
+                    : "Yeniden etkinleştir"}
                 </Button>
               </div>
             </>

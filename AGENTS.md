@@ -36,3 +36,5 @@ use the editor.
 - UI copy is Turkish, plain-language, no technical terms. Why: owners and HR staff are non-technical.
 - Time and attendance maths lives in `src/lib/puantaj.ts` with tests in `src/test/puantaj.test.ts`. Why: one place for lateness and net-time rules.
 - Status colours use the `Tone` component and the `success` / `warning` / `danger-soft` tokens in `src/styles.css`, never raw colour classes.
+
+- Extended demo sections use declarative fields and fixtures in `workspace-data.ts`, shared interaction UI in `workspace-page.tsx`, and root-mounted `DemoProvider`; no real service calls or browser persistence. Why: one consistent downloadable UI reference for the user’s later Laravel adaptation.

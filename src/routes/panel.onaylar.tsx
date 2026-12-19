@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { z } from "zod";
 
+import { DemoApprovalInbox } from "@/components/demo-approval-inbox";
 import { APPROVAL_TYPES, ApprovalCard } from "@/components/approval-card";
 import { EmptyState, FilterChips, PageHeader, Panel } from "@/components/panel-ui";
 import type { ApprovalType } from "@/lib/demo-data";
@@ -10,7 +11,10 @@ import { pageHead } from "@/lib/seo";
 export const Route = createFileRoute("/panel/onaylar")({
   validateSearch: z.object({ tur: z.string().optional() }),
   head: () =>
-    pageHead("Onaylar", "İzin, fazla mesai, şüpheli kayıt, yeni çalışan ve belge onayları tek listede."),
+    pageHead(
+      "Onaylar",
+      "İzin, fazla mesai, şüpheli kayıt, yeni çalışan ve belge onayları tek listede.",
+    ),
   component: ApprovalsPage,
 });
 
@@ -59,6 +63,7 @@ function ApprovalsPage() {
           </Panel>
         )}
       </div>
+      <DemoApprovalInbox />
     </>
   );
 }

@@ -23,6 +23,8 @@ import {
   SheetTitle,
 } from "@/components/ui/sheet";
 import { COMPANIES, type CompanyStatus } from "@/lib/platform-data";
+import { CompanyEditor } from "@/components/entity-editors";
+import { usePlatform } from "@/lib/platform-store";
 import { pageHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/yonetim/")({
@@ -40,7 +42,7 @@ const STATUS: Record<CompanyStatus, { label: string; tone: ToneName }> = {
 const STATUS_KEYS = Object.keys(STATUS) as CompanyStatus[];
 
 function CompaniesPage() {
-  const [companies, setCompanies] = useState(COMPANIES);
+  const { companies, setCompanies } = usePlatform();
   const [openId, setOpenId] = useState<string | null>(null);
   const { q = "", durum } = Route.useSearch();
   const navigate = Route.useNavigate();
@@ -65,7 +67,11 @@ function CompaniesPage() {
 
   return (
     <>
-      <PageHeader title="Firmalar" description="Bir firmaya tıklayın; deneme süresi ve destek işlemleri orada." />
+      <PageHeader
+        title="Firmalar"
+        description="Bir firmaya tıklayın; deneme süresi ve destek işlemleri orada."
+        actions={<CompanyEditor />}
+      />
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
         {tiles.map((tile) => (
           <Panel key={tile.label} className="p-4">
@@ -102,7 +108,11 @@ function CompaniesPage() {
           label="Durum"
           options={[
             { value: "tumu", label: "Tümü", count: companies.length },
-            ...STATUS_KEYS.map((key) => ({ value: key, label: STATUS[key].label, count: countOf(key) })),
+            ...STATUS_KEYS.map((key) => ({
+              value: key,
+              label: STATUS[key].label,
+              count: countOf(key),
+            })),
           ]}
           value={active}
           onChange={(value) =>
@@ -170,6 +180,7 @@ function CompaniesPage() {
                 ))}
               </dl>
               <div className="mt-6 space-y-2">
+                <CompanyEditor company={selected} />
                 {selected.status !== "aktif" ? (
                   <Button
                     className="w-full justify-start"

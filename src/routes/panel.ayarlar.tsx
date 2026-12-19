@@ -20,6 +20,42 @@ function SettingsPage() {
   return (
     <>
       <PageHeader title="Ayarlar" description="Değişiklikler anında geçerli olur." />
+      <div className="mb-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        {(
+          [
+            { title: "İlk kurulum", to: "/panel/kurulum", text: "Üç adımlık başlangıç" },
+            {
+              title: "Ekip düzeni",
+              to: "/panel/ekip-yonetimi",
+              text: "Departman, yetki ve kullanıcılar",
+            },
+            {
+              title: "Ekranlar ve cihazlar",
+              to: "/panel/ekranlar",
+              text: "Eşleştirme ve bağlantı durumu",
+            },
+            { title: "Abonelik", to: "/panel/abonelik", text: "Paket, ödeme ve faturalar" },
+            { title: "Veri ve gizlilik", to: "/panel/kvkk", text: "Başvurular ve örnek metinler" },
+            { title: "Entegrasyonlar", to: "/panel/entegrasyonlar", text: "ERP bağlantı tasarımı" },
+            {
+              title: "İşlem kayıtları",
+              to: "/panel/islem-kayitlari",
+              text: "Bu oturumdaki işlem geçmişi",
+            },
+            { title: "Hesabım", to: "/hesap", text: "Profil ve örnek güvenlik" },
+            { title: "Ekran eşleştir", to: "/kiosk-eslestir", text: "Ekranın eşleştirme görünümü" },
+          ] as const
+        ).map((item) => (
+          <Link
+            to={item.to}
+            key={item.title}
+            className="rounded-xl border bg-card p-4 transition-colors hover:border-primary/40"
+          >
+            <span className="block font-semibold">{item.title} →</span>
+            <span className="mt-1 block text-sm text-muted-foreground">{item.text}</span>
+          </Link>
+        ))}
+      </div>
       <div className="grid gap-6 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]">
         <Panel>
           <PanelTitle>Kurallar</PanelTitle>
@@ -45,7 +81,9 @@ function SettingsPage() {
 
         <div className="space-y-6">
           <Panel>
-            <PanelTitle aside={<Tone tone="warning">Deneme · {COMPANY.trialDaysLeft} gün kaldı</Tone>}>
+            <PanelTitle
+              aside={<Tone tone="warning">Deneme · {COMPANY.trialDaysLeft} gün kaldı</Tone>}
+            >
               Abonelik
             </PanelTitle>
             <div className="space-y-4 px-5 pb-5">

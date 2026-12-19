@@ -9,13 +9,23 @@ import {
   Settings,
   Sun,
   Users,
+  CalendarCheck,
+  Coffee,
+  FileText,
+  Wallet,
+  LifeBuoy,
+  ShieldCheck,
+  Monitor,
+  Workflow,
+  History,
+  CreditCard,
 } from "lucide-react";
 
 import { AppHeader, AppShell } from "@/components/app-header";
 import { AppSidebar, type NavGroup } from "@/components/app-sidebar";
 import { SidebarProvider } from "@/components/ui/sidebar";
 import { COMPANY } from "@/lib/demo-data";
-import { PanelProvider, usePanel } from "@/lib/panel-store";
+import { usePanel } from "@/lib/panel-store";
 
 export const Route = createFileRoute("/panel")({
   component: PanelLayout,
@@ -23,11 +33,9 @@ export const Route = createFileRoute("/panel")({
 
 function PanelLayout() {
   return (
-    <PanelProvider>
-      <SidebarProvider>
-        <PanelShell />
-      </SidebarProvider>
-    </PanelProvider>
+    <SidebarProvider>
+      <PanelShell />
+    </SidebarProvider>
   );
 }
 
@@ -48,6 +56,11 @@ function PanelShell() {
         { title: "Çalışanlar", to: "/panel/calisanlar", icon: Users },
         { title: "Vardiyalar", to: "/panel/vardiyalar", icon: CalendarDays },
         { title: "Raporlar", to: "/panel/raporlar", icon: BarChart3 },
+        { title: "İzinler", to: "/panel/izinler", icon: CalendarCheck },
+        { title: "Molalar", to: "/panel/molalar", icon: Coffee },
+        { title: "Mesai ve telafi", to: "/panel/mesailer", icon: ClipboardList },
+        { title: "Belgeler", to: "/panel/belgeler", icon: FileText },
+        { title: "Bordro", to: "/panel/bordro", icon: Wallet },
       ],
     },
     {
@@ -55,6 +68,7 @@ function PanelShell() {
       items: [
         { title: "QR Noktaları", to: "/panel/qr-noktalari", icon: QrCode },
         { title: "Eklentiler", to: "/panel/eklentiler", icon: Puzzle },
+        { title: "Destek", to: "/panel/destek", icon: LifeBuoy },
         { title: "Ayarlar", to: "/panel/ayarlar", icon: Settings },
       ],
     },

@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { Link, createFileRoute } from "@tanstack/react-router";
 import { Pencil } from "lucide-react";
 import { useState, type FormEvent } from "react";
 import { toast } from "sonner";
@@ -63,6 +63,11 @@ function AttendancePage() {
   return (
     <>
       <PageHeader
+        actions={
+          <Button asChild variant="outline">
+            <Link to="/panel/kayitlar">Giriş-çıkış kayıtları</Link>
+          </Button>
+        }
         title="Puantaj"
         description={`${COMPANY.today}. Eksik ya da hatalı bir kaydı "Düzelt" ile tamamlayabilirsiniz; ilk kayıt silinmez, düzeltme ayrıca saklanır.`}
       />
@@ -214,11 +219,21 @@ function CorrectionForm({ employee, onDone }: { employee: Employee; onDone: () =
         <div className="grid grid-cols-2 gap-3">
           <div className="space-y-1.5">
             <Label htmlFor="checkin">Giriş saati</Label>
-            <Input id="checkin" type="time" value={checkIn} onChange={(e) => setCheckIn(e.target.value)} />
+            <Input
+              id="checkin"
+              type="time"
+              value={checkIn}
+              onChange={(e) => setCheckIn(e.target.value)}
+            />
           </div>
           <div className="space-y-1.5">
             <Label htmlFor="checkout">Çıkış saati</Label>
-            <Input id="checkout" type="time" value={checkOut} onChange={(e) => setCheckOut(e.target.value)} />
+            <Input
+              id="checkout"
+              type="time"
+              value={checkOut}
+              onChange={(e) => setCheckOut(e.target.value)}
+            />
           </div>
         </div>
         <div className="space-y-1.5">

@@ -1,5 +1,6 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { Link, createFileRoute } from "@tanstack/react-router";
 
+import { Button } from "@/components/ui/button";
 import { Initials, PageHeader, Panel } from "@/components/panel-ui";
 import {
   DropdownMenu,
@@ -14,7 +15,8 @@ import { pageHead } from "@/lib/seo";
 import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/panel/vardiyalar")({
-  head: () => pageHead("Vardiyalar", "Haftalık vardiya planı: kim, hangi gün, hangi saatte çalışıyor."),
+  head: () =>
+    pageHead("Vardiyalar", "Haftalık vardiya planı: kim, hangi gün, hangi saatte çalışıyor."),
   component: ShiftsPage,
 });
 
@@ -33,6 +35,11 @@ function ShiftsPage() {
   return (
     <>
       <PageHeader
+        actions={
+          <Button asChild variant="outline">
+            <Link to="/panel/vardiya-tanimlari">Tanımlar ve atamalar</Link>
+          </Button>
+        }
         title="Vardiyalar"
         description="14 – 20 Aralık haftası. Değiştirmek için bir kutuya tıklayın."
       />
@@ -69,7 +76,9 @@ function ShiftsPage() {
                   <td className="px-5 py-2">
                     <div className="flex items-center gap-3">
                       <Initials name={e.name} className="size-8" />
-                      <span className="font-medium whitespace-nowrap text-foreground">{e.name}</span>
+                      <span className="font-medium whitespace-nowrap text-foreground">
+                        {e.name}
+                      </span>
                     </div>
                   </td>
                   {(schedule[e.id] ?? []).map((code, index) => {
@@ -92,7 +101,9 @@ function ShiftsPage() {
                                 key={option}
                                 onSelect={() => setShift(e.id, index, option)}
                               >
-                                <span className={cn("size-2.5 rounded-full", shiftStyles[option])} />
+                                <span
+                                  className={cn("size-2.5 rounded-full", shiftStyles[option])}
+                                />
                                 {SHIFTS[option].label}
                                 {SHIFTS[option].hours ? (
                                   <span className="ml-auto pl-4 text-xs text-muted-foreground">

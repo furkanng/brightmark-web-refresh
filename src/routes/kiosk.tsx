@@ -10,7 +10,8 @@ import { pageHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/kiosk")({
   validateSearch: z.object({ nokta: z.string().optional(), ad: z.string().optional() }),
-  head: () => pageHead("QR Ekranı", "Giriş noktasında açık duran, kendiliğinden yenilenen QR kodu."),
+  head: () =>
+    pageHead("QR Ekranı", "Giriş noktasında açık duran, kendiliğinden yenilenen QR kodu."),
   component: KioskPage,
 });
 
@@ -53,10 +54,11 @@ function KioskPage() {
             <p className="text-sm opacity-70">{ad}</p>
           </div>
         </div>
-        <p className="font-display text-4xl font-semibold tabular-nums sm:text-5xl" data-testid="kiosk-clock">
-          {now
-            ? now.toLocaleTimeString("tr-TR", { hour: "2-digit", minute: "2-digit" })
-            : "--:--"}
+        <p
+          className="font-display text-4xl font-semibold tabular-nums sm:text-5xl"
+          data-testid="kiosk-clock"
+        >
+          {now ? now.toLocaleTimeString("tr-TR", { hour: "2-digit", minute: "2-digit" }) : "--:--"}
         </p>
       </header>
 
@@ -98,7 +100,9 @@ function KioskPage() {
           </div>
         )}
       </main>
-      <p className="px-6 pb-4 text-center text-sm opacity-60">Örnek ekran · Gerçek giriş-çıkış kaydı oluşturmaz</p>
+      <p className="px-6 pb-4 text-center text-sm opacity-60">
+        Örnek ekran · Gerçek giriş-çıkış kaydı oluşturmaz
+      </p>
     </div>
   );
 }

@@ -7,7 +7,8 @@ import { usePanel } from "@/lib/panel-store";
 import { pageHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/panel/eklentiler")({
-  head: () => pageHead("Eklentiler", "İhtiyacınız olan özellikleri açın, kullanmadıklarınızı kapatın."),
+  head: () =>
+    pageHead("Eklentiler", "İhtiyacınız olan özellikleri açın, kullanmadıklarınızı kapatın."),
   component: ModulesPage,
 });
 
@@ -18,7 +19,7 @@ function ModulesPage() {
     <>
       <PageHeader
         title="Eklentiler"
-        description="Yalnızca kullandığınız özellikler menüde görünür. Kapattığınız eklentinin kayıtları silinmez."
+        description="Örnek eklenti durumlarını değiştirin. Tüm tasarım ekranları inceleyebilmeniz için açık kalır."
       />
       <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
         {modules.map((module) => (

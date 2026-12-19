@@ -1,5 +1,14 @@
 import { Link, createFileRoute } from "@tanstack/react-router";
-import { BellRing, Check, Coffee, MapPin, QrCode, ShieldCheck, Smartphone, WifiOff } from "lucide-react";
+import {
+  BellRing,
+  Check,
+  Coffee,
+  MapPin,
+  QrCode,
+  ShieldCheck,
+  Smartphone,
+  WifiOff,
+} from "lucide-react";
 import { QRCodeSVG } from "qrcode.react";
 
 import { SiteShell, TrialCta } from "@/components/site-shell";
@@ -19,17 +28,44 @@ export const Route = createFileRoute("/")({
 
 const steps = [
   { title: "Kodu asın", text: "QR kodunuzu yazdırıp kapıya asın ya da bir ekranda açık bırakın." },
-  { title: "Çalışan okutsun", text: "Telefonunu koda tutar; giriş, çıkış ve mola tek dokunuşla kaydedilir." },
+  {
+    title: "Çalışan okutsun",
+    text: "Telefonunu koda tutar; giriş, çıkış ve mola tek dokunuşla kaydedilir.",
+  },
   { title: "Siz izleyin", text: "Kim içeride, kim geç kaldı, kim gelmedi; hepsi tek ekranda." },
 ];
 
 const features = [
-  { icon: MapPin, title: "Konum kontrolü", text: "Kod yalnızca iş yerinin yakınında okutulabilir." },
-  { icon: WifiOff, title: "İnternet yokken de çalışır", text: "Kayıt telefonda bekler, bağlantı gelince gönderilir." },
-  { icon: Coffee, title: "Mola takibi", text: "Mola haklarını siz belirlersiniz, aşımları sistem gösterir." },
-  { icon: BellRing, title: "Tek onay listesi", text: "İzin, fazla mesai ve şüpheli kayıtlar aynı yerde sizi bekler." },
-  { icon: Smartphone, title: "Herkesin kullanabileceği uygulama", text: "Büyük düğmeler, az adım. Eğitim gerektirmez." },
-  { icon: ShieldCheck, title: "Parmak izi ve yüz tanıma yok", text: "Biyometrik veri toplamadan, yalnızca QR ve konumla çalışır." },
+  {
+    icon: MapPin,
+    title: "Konum kontrolü",
+    text: "Kod yalnızca iş yerinin yakınında okutulabilir.",
+  },
+  {
+    icon: WifiOff,
+    title: "İnternet yokken de çalışır",
+    text: "Kayıt telefonda bekler, bağlantı gelince gönderilir.",
+  },
+  {
+    icon: Coffee,
+    title: "Mola takibi",
+    text: "Mola haklarını siz belirlersiniz, aşımları sistem gösterir.",
+  },
+  {
+    icon: BellRing,
+    title: "Tek onay listesi",
+    text: "İzin, fazla mesai ve şüpheli kayıtlar aynı yerde sizi bekler.",
+  },
+  {
+    icon: Smartphone,
+    title: "Herkesin kullanabileceği uygulama",
+    text: "Büyük düğmeler, az adım. Eğitim gerektirmez.",
+  },
+  {
+    icon: ShieldCheck,
+    title: "Parmak izi ve yüz tanıma yok",
+    text: "Biyometrik veri toplamadan, yalnızca QR ve konumla çalışır.",
+  },
 ];
 
 function HomePage() {
@@ -46,8 +82,8 @@ function HomePage() {
               <span className="block text-primary">Tek bakışta.</span>
             </h1>
             <p className="mt-5 max-w-xl text-lg text-muted-foreground">
-              Çalışanınız telefonuyla kodu okutur, giriş-çıkış kaydı anında önünüze düşer. Kart, parmak
-              izi cihazı ya da kurulum yok.
+              Çalışanınız telefonuyla kodu okutur, giriş-çıkış kaydı anında önünüze düşer. Kart,
+              parmak izi cihazı ya da kurulum yok.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Button asChild size="lg" className="h-12 px-7 text-base">
@@ -131,7 +167,10 @@ function HomePage() {
             <h2 className="max-w-xl text-3xl font-semibold sm:text-4xl">
               Karmaşık ekranlar yok. İhtiyacınız olan her şey var.
             </h2>
-            <Link to="/ozellikler" className="shrink-0 font-semibold text-primary-glow hover:underline">
+            <Link
+              to="/ozellikler"
+              className="shrink-0 font-semibold text-primary-glow hover:underline"
+            >
               Tüm özellikler →
             </Link>
           </div>
@@ -154,7 +193,9 @@ function HomePage() {
       <section className="mx-auto grid w-full max-w-6xl gap-6 px-4 pt-16 sm:px-6 md:grid-cols-2">
         <div className="rounded-2xl border bg-card p-6 shadow-soft">
           <QrCode className="size-7 text-primary" aria-hidden="true" />
-          <h2 className="mt-3 text-2xl font-semibold text-foreground">Kafe de olsanız, fabrika da</h2>
+          <h2 className="mt-3 text-2xl font-semibold text-foreground">
+            Kafe de olsanız, fabrika da
+          </h2>
           <p className="mt-2 text-muted-foreground">
             Basılı tek bir kodla başlayabilir, isterseniz ekranda 30 saniyede bir yenilenen koda
             geçebilirsiniz.

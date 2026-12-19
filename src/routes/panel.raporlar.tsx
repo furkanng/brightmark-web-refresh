@@ -1,6 +1,7 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { Link, createFileRoute } from "@tanstack/react-router";
 import { z } from "zod";
 
+import { Button } from "@/components/ui/button";
 import { FilterChips, PageHeader, Panel, PanelTitle } from "@/components/panel-ui";
 import { REPORTS } from "@/lib/demo-data";
 import { pageHead } from "@/lib/seo";
@@ -27,7 +28,15 @@ function ReportsPage() {
 
   return (
     <>
-      <PageHeader title="Raporlar" description="Ekibinizin devam durumunu tek sayfada görün." />
+      <PageHeader
+        actions={
+          <Button asChild variant="outline">
+            <Link to="/panel/rapor-detay">Ayrıntılar ve CSV indir</Link>
+          </Button>
+        }
+        title="Raporlar"
+        description="Ekibinizin devam durumunu tek sayfada görün."
+      />
       <FilterChips
         label="Dönem"
         options={[

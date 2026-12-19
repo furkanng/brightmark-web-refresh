@@ -11,7 +11,10 @@ import { siteHead } from "@/lib/seo";
 export const Route = createFileRoute("/giris")({
   validateSearch: z.object({ mod: z.string().optional() }),
   head: () =>
-    siteHead("Giriş yap · Nova PDKS", "Nova PDKS yönetim paneline telefon numaranız ve şifrenizle girin."),
+    siteHead(
+      "Giriş yap · Nova PDKS",
+      "Nova PDKS yönetim paneline telefon numaranız ve şifrenizle girin.",
+    ),
   component: LoginPage,
 });
 
@@ -34,8 +37,9 @@ function LoginPage() {
 
   const submit = (event: FormEvent) => {
     event.preventDefault();
-    if (company.trim().length < 2) return setError("Firma adını yazın.");
-    if (phone.replaceAll(" ", "").length !== 10) return setError("Telefon numarası 10 haneli olmalı.");
+    if (signup && company.trim().length < 2) return setError("Firma adını yazın.");
+    if (phone.replaceAll(" ", "").length !== 10)
+      return setError("Telefon numarası 10 haneli olmalı.");
     if (password.length < 8) return setError("Şifre en az 8 karakter olmalı.");
     void navigate({ to: "/panel" });
   };
@@ -55,18 +59,23 @@ function LoginPage() {
             ? "Kart bilgisi gerekmez. Bir dakikada hesabınız hazır."
             : "Çalışanlar mobil uygulamadan giriş yapar."}
         </p>
+        <p className="mt-4 rounded-lg bg-accent p-3 text-sm text-accent-foreground">
+          Örnek giriş ekranı. Gerçek hesap açılmaz, şifre doğrulanmaz. Gerçek şifrenizi kullanmayın.
+        </p>
         <form onSubmit={submit} className="mt-6 space-y-4" noValidate>
-          <div className="space-y-1.5">
-            <Label htmlFor="company">{signup ? "Firma adınız" : "Firma"}</Label>
-            <Input
-              id="company"
-              className="h-11"
-              autoComplete="organization"
-              value={company}
-              onChange={(e) => setCompany(e.target.value)}
-              placeholder="Örn. Atlas Ambalaj"
-            />
-          </div>
+          {signup ? (
+            <div className="space-y-1.5">
+              <Label htmlFor="company">{signup ? "Firma adınız" : "Firma"}</Label>
+              <Input
+                id="company"
+                className="h-11"
+                autoComplete="organization"
+                value={company}
+                onChange={(e) => setCompany(e.target.value)}
+                placeholder="Örn. Atlas Ambalaj"
+              />
+            </div>
+          ) : null}
           <div className="space-y-1.5">
             <Label htmlFor="phone">Telefon numaranız</Label>
             <div className="flex gap-2">
@@ -105,6 +114,20 @@ function LoginPage() {
             {signup ? "Hesabımı oluştur" : "Giriş yap"}
           </Button>
         </form>
+        <div className="mt-4 flex flex-col gap-2">
+          <Button asChild variant="outline">
+            <Link to="/panel">Örnek paneli aç</Link>
+          </Button>
+          <Button asChild variant="ghost">
+            <Link to="/yonetim">Süper admin örneği</Link>
+          </Button>
+          <Link
+            to="/sifre-yenile"
+            className="text-center text-sm font-medium text-primary hover:underline"
+          >
+            Şifremi unuttum
+          </Link>
+        </div>
         <p className="mt-5 text-center text-sm text-muted-foreground">
           {signup ? "Zaten hesabınız var mı? " : "Hesabınız yok mu? "}
           <Link

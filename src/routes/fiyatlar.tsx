@@ -25,7 +25,12 @@ export const Route = createFileRoute("/fiyatlar")({
   component: PricingPage,
 });
 
-const included = ["Sınırsız QR okutma", "Puantaj ve raporlar", "Vardiya planı", "iPhone ve Android uygulaması"];
+const included = [
+  "Sınırsız QR okutma",
+  "Puantaj ve raporlar",
+  "Vardiya planı",
+  "iPhone ve Android uygulaması",
+];
 
 const faq = [
   {
@@ -141,8 +146,12 @@ function PricingPage() {
         <Accordion type="single" collapsible className="mt-4">
           {faq.map((item) => (
             <AccordionItem key={item.q} value={item.q}>
-              <AccordionTrigger className="text-left text-base font-semibold">{item.q}</AccordionTrigger>
-              <AccordionContent className="text-base text-muted-foreground">{item.a}</AccordionContent>
+              <AccordionTrigger className="text-left text-base font-semibold">
+                {item.q}
+              </AccordionTrigger>
+              <AccordionContent className="text-base text-muted-foreground">
+                {item.a}
+              </AccordionContent>
             </AccordionItem>
           ))}
         </Accordion>

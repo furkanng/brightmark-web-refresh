@@ -5,7 +5,7 @@ import { toast } from "sonner";
 import { EmptyState, PageHeader, Panel, PanelTitle, Tone } from "@/components/panel-ui";
 import { Button } from "@/components/ui/button";
 import { ORDERS, type Order } from "@/lib/platform-data";
-import { formatTry } from "@/lib/platform-store";
+import { formatTry, usePlatform } from "@/lib/platform-store";
 import { pageHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/yonetim/odemeler")({
@@ -23,7 +23,9 @@ function OrderRow({ order, onInvoice }: { order: Order; onInvoice?: () => void }
         </p>
       </div>
       <div className="flex shrink-0 items-center gap-3">
-        <span className="font-semibold text-foreground tabular-nums">{formatTry(order.amount)}</span>
+        <span className="font-semibold text-foreground tabular-nums">
+          {formatTry(order.amount)}
+        </span>
         {onInvoice ? (
           <Button size="sm" onClick={onInvoice}>
             Fatura kesildi
@@ -37,7 +39,7 @@ function OrderRow({ order, onInvoice }: { order: Order; onInvoice?: () => void }
 }
 
 function PaymentsPage() {
-  const [orders, setOrders] = useState(ORDERS);
+  const { orders, setOrders } = usePlatform();
   const waiting = orders.filter((o) => !o.invoiced);
   const done = orders.filter((o) => o.invoiced);
   const setInvoiced = (id: string, invoiced: boolean) =>
@@ -55,7 +57,10 @@ function PaymentsPage() {
         </PanelTitle>
         {waiting.length === 0 ? (
           <div className="px-5 pb-5">
-            <EmptyState title="Bekleyen fatura yok" text="Yeni bir ödeme geldiğinde burada görünür." />
+            <EmptyState
+              title="Bekleyen fatura yok"
+              text="Yeni bir ödeme geldiğinde burada görünür."
+            />
           </div>
         ) : (
           <ul className="divide-y">

@@ -79,6 +79,7 @@ function QrPointsPage() {
             ) : null}
 
             <div className="mt-auto flex flex-wrap gap-2 pt-5">
+              <NewPointDialog point={point} />
               {point.mode === "static" ? (
                 <PrintPointDialog point={point} />
               ) : (
@@ -129,20 +130,34 @@ function PrintPointDialog({ point }: { point: QrPoint }) {
   return (
     <Dialog>
       <DialogTrigger asChild>
-        <Button variant="outline" size="sm">Kodu yazdır</Button>
+        <Button variant="outline" size="sm">
+          Kodu yazdır
+        </Button>
       </DialogTrigger>
       <DialogContent className="qr-print-dialog sm:max-w-lg">
         <DialogHeader className="qr-print-controls">
           <DialogTitle>Kodu yazdır · {point.name}</DialogTitle>
-          <DialogDescription>Bu sayfayı yazdırıp giriş noktasına asabilirsiniz. Kod örnek gösterim içindir.</DialogDescription>
+          <DialogDescription>
+            Bu sayfayı yazdırıp giriş noktasına asabilirsiniz. Kod örnek gösterim içindir.
+          </DialogDescription>
         </DialogHeader>
-        <section className="qr-print-sheet flex flex-col items-center gap-5 bg-card p-6 text-center text-card-foreground" aria-label={`${point.name} yazdırılacak kod`}>
+        <section
+          className="qr-print-sheet flex flex-col items-center gap-5 bg-card p-6 text-center text-card-foreground"
+          aria-label={`${point.name} yazdırılacak kod`}
+        >
           <img src={logo.url} alt="Nova PDKS" width={56} height={56} />
           <p className="text-lg font-semibold">{COMPANY.name}</p>
           <h2 className="text-3xl font-semibold">{point.name}</h2>
-          <QRCodeSVG value={`nova-pdks:${point.id}:${point.codeRenewed}`} size={280} marginSize={4} className="h-auto w-full max-w-[280px]" />
+          <QRCodeSVG
+            value={`nova-pdks:${point.id}:${point.codeRenewed}`}
+            size={280}
+            marginSize={4}
+            className="h-auto w-full max-w-[280px]"
+          />
           <p className="text-xl font-medium">Telefonunuzla kodu okutun</p>
-          <p className="text-sm text-muted-foreground">Giriş, çıkış ve mola kaydı için Nova PDKS uygulamasını kullanın.</p>
+          <p className="text-sm text-muted-foreground">
+            Giriş, çıkış ve mola kaydı için Nova PDKS uygulamasını kullanın.
+          </p>
           <p className="text-xs text-muted-foreground">Örnek kod · Gerçek kayıt oluşturmaz</p>
         </section>
         <DialogFooter className="qr-print-controls">
@@ -153,48 +168,52 @@ function PrintPointDialog({ point }: { point: QrPoint }) {
   );
 }
 
-function NewPointDialog() {
-  const { addQrPoint } = usePanel();
+function NewPointDialog({ point }: { point?: QrPoint }) {
+  const { addQrPoint, updateQrPoint } = usePanel();
   const [open, setOpen] = useState(false);
-  const [name, setName] = useState("");
-  const [mode, setMode] = useState<QrMode>("static");
-  const [radius, setRadius] = useState(100);
+  const [name, setName] = useState(point?.name ?? "");
+  const [mode, setMode] = useState<QrMode>(point?.mode ?? "static");
+  const [radius, setRadius] = useState(point?.radius ?? 100);
   const [error, setError] = useState("");
 
   const submit = (event: FormEvent) => {
     event.preventDefault();
     const trimmed = name.trim();
     if (trimmed.length < 2) return setError("Noktaya bir ad verin.");
-    addQrPoint({
-      id: `q-${Date.now()}`,
-      name: trimmed,
-      mode,
-      radius,
-      scansToday: 0,
-      screen: mode === "static" ? "none" : "offline",
-      screenNote: mode === "static" ? "Basılı kod" : "Ekran henüz bağlanmadı",
-      codeRenewed: mode === "static" ? "bugün" : "30 saniyede bir",
-    });
-    toast.success(`${trimmed} eklendi`);
+    if (point) updateQrPoint(point.id, { name: trimmed, mode, radius });
+    else
+      addQrPoint({
+        id: `q-${Date.now()}`,
+        name: trimmed,
+        mode,
+        radius,
+        scansToday: 0,
+        screen: mode === "static" ? "none" : "offline",
+        screenNote: mode === "static" ? "Basılı kod" : "Ekran henüz bağlanmadı",
+        codeRenewed: mode === "static" ? "bugün" : "30 saniyede bir",
+      });
+    toast.success(point ? `${trimmed} güncellendi` : `${trimmed} eklendi`);
     setOpen(false);
-    setName("");
-    setMode("static");
-    setRadius(100);
+    if (!point) {
+      setName("");
+      setMode("static");
+      setRadius(100);
+    }
     setError("");
   };
 
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>
-        <Button>
-          <Plus aria-hidden="true" />
-          Yeni nokta
+        <Button variant={point ? "ghost" : "default"} size={point ? "sm" : "default"}>
+          {!point ? <Plus aria-hidden="true" /> : null}
+          {point ? "Düzenle" : "Yeni nokta"}
         </Button>
       </DialogTrigger>
       <DialogContent>
         <form onSubmit={submit} className="space-y-5">
           <DialogHeader>
-            <DialogTitle>Yeni QR noktası</DialogTitle>
+            <DialogTitle>{point ? "QR noktasını düzenle" : "Yeni QR noktası"}</DialogTitle>
             <DialogDescription>Üç kısa soru, sonra kodunuz hazır.</DialogDescription>
           </DialogHeader>
           <div className="space-y-1.5">
@@ -217,7 +236,9 @@ function NewPointDialog() {
                 >
                   <RadioGroupItem id={`mode-${key}`} value={key} className="mt-0.5" />
                   <span>
-                    <span className="block font-semibold text-foreground">{QR_MODES[key].label}</span>
+                    <span className="block font-semibold text-foreground">
+                      {QR_MODES[key].label}
+                    </span>
                     <span className="block text-sm leading-snug text-muted-foreground">
                       {QR_MODES[key].description}
                     </span>
@@ -251,7 +272,7 @@ function NewPointDialog() {
             <Button type="button" variant="outline" onClick={() => setOpen(false)}>
               Vazgeç
             </Button>
-            <Button type="submit">Noktayı oluştur</Button>
+            <Button type="submit">{point ? "Kaydet" : "Noktayı oluştur"}</Button>
           </DialogFooter>
         </form>
       </DialogContent>

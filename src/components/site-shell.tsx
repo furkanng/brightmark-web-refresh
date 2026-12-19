@@ -13,7 +13,14 @@ export function SiteShell({ children }: { children: ReactNode }) {
       <header className="sticky top-0 z-30 border-b bg-background/85 backdrop-blur-md">
         <div className="mx-auto flex h-16 w-full max-w-6xl items-center gap-2 px-4 sm:px-6">
           <Link to="/" className="mr-2 flex shrink-0 items-center gap-2">
-            <img src={logo.url} alt="" width={36} height={36} className="size-9" fetchPriority="high" />
+            <img
+              src={logo.url}
+              alt=""
+              width={36}
+              height={36}
+              className="size-9"
+              fetchPriority="high"
+            />
             <span className="font-display text-lg font-semibold text-foreground">Nova PDKS</span>
           </Link>
           <nav aria-label="Site" className="hidden items-center sm:flex">
@@ -49,8 +56,17 @@ export function SiteShell({ children }: { children: ReactNode }) {
 
       <footer className="border-t bg-card">
         <div className="mx-auto flex w-full max-w-6xl flex-col gap-4 px-4 py-8 text-sm text-muted-foreground sm:flex-row sm:items-center sm:justify-between sm:px-6">
-          <p>© 2026 Nova PDKS · novapdks.com</p>
+          <p>© 2026 Nova PDKS · Örnek tanıtım sitesi</p>
           <nav aria-label="Alt bağlantılar" className="flex flex-wrap gap-x-5 gap-y-2">
+            <Link to="/iletisim" className="hover:text-foreground">
+              İletişim
+            </Link>
+            <Link to="/yasal" className="hover:text-foreground">
+              Yasal metinler
+            </Link>
+            <Link to="/hesap-silme" className="hover:text-foreground">
+              Hesap ve veri talebi
+            </Link>
             <Link to="/ozellikler" className="hover:text-foreground">
               Özellikler
             </Link>

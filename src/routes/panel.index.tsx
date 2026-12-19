@@ -23,8 +23,9 @@ const feedIcons: Record<FeedItem["kind"], typeof LogIn> = {
 
 function TodayPage() {
   const { employees, approvals, qrPoints } = usePanel();
-  const count = (presence: string) => employees.filter((e) => e.presence === presence).length;
-  const late = employees.filter((e) => lateMinutes(e.shift, e.checkIn) > 0).length;
+  const count = (presence: string) =>
+    employees.filter((e) => e.active && e.presence === presence).length;
+  const late = employees.filter((e) => e.active && lateMinutes(e.shift, e.checkIn) > 0).length;
   const offline = qrPoints.filter((p) => p.screen === "offline");
 
   const tiles = [
@@ -80,7 +81,10 @@ function TodayPage() {
           <PanelTitle
             aside={
               approvals.length > 0 ? (
-                <Link to="/panel/onaylar" className="text-sm font-medium text-primary hover:underline">
+                <Link
+                  to="/panel/onaylar"
+                  className="text-sm font-medium text-primary hover:underline"
+                >
                   Tümünü gör ({approvals.length})
                 </Link>
               ) : null
@@ -90,7 +94,10 @@ function TodayPage() {
           </PanelTitle>
           {approvals.length === 0 ? (
             <div className="px-5 pb-5">
-              <EmptyState title="Bekleyen iş yok" text="Yeni bir talep geldiğinde burada görünür." />
+              <EmptyState
+                title="Bekleyen iş yok"
+                text="Yeni bir talep geldiğinde burada görünür."
+              />
             </div>
           ) : (
             <div className="divide-y">
