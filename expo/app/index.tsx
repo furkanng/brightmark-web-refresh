@@ -1,14 +1,13 @@
+import { Redirect } from "expo-router";
 import { View } from "react-native";
 
-import { Text } from "@/components/ui/Text";
+import { useStore } from "@/lib/store";
 
-export default function HomeScreen() {
-  return (
-    <View className="flex-1 items-center justify-center bg-background p-6">
-      <Text variant="title" className="mb-3 text-center">
-        Your app will live here
-      </Text>
-      <Text className="text-center text-muted-foreground">Ask Lovable to build it</Text>
-    </View>
-  );
+export default function Start() {
+  const { ready, role } = useStore();
+  // The ground alone for the few milliseconds it takes to read who was signed in.
+  if (!ready) return <View className="flex-1 bg-background" />;
+  if (role === "calisan") return <Redirect href="/bugun" />;
+  if (role === "yonetici") return <Redirect href="/ozet" />;
+  return <Redirect href="/giris" />;
 }

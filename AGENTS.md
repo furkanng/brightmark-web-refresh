@@ -38,3 +38,5 @@ use the editor.
 - Status colours use the `Tone` component and the `success` / `warning` / `danger-soft` tokens in `src/styles.css`, never raw colour classes.
 
 - Extended demo sections use declarative fields and fixtures in `workspace-data.ts`, shared interaction UI in `workspace-page.tsx`, and root-mounted `DemoProvider`; no real service calls or browser persistence. Why: one consistent downloadable UI reference for the user’s later Laravel adaptation.
+
+- The phone app lives in `expo/` (Expo Router, NativeWind) and is one app for two roles: `app/(calisan)` tabs for employees, `app/(yonetici)` tabs for company admins, chosen at sign-in by `lib/store.tsx`. It keeps its own sample data in `expo/lib/data.ts` and time maths in `expo/lib/time.ts` (tests: `bun test lib` in `expo/`). Why: same product as the web panel, no shared backend here; the user ports both to Laravel later.

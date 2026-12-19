@@ -1,13 +1,17 @@
 {
   "expo": {
-    "name": "Brightmark Web Refresh",
+    "name": "Nova PDKS",
     "slug": "p25b1f88827c64d58957aa315d4c91133",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "automatic",
     "scheme": "p25b1f88827c64d58957aa315d4c91133",
-    "platforms": ["ios", "android", "web"],
+    "platforms": [
+      "ios",
+      "android",
+      "web"
+    ],
     "ios": {
       "supportsTablet": false,
       "requireFullScreen": true,
@@ -24,7 +28,15 @@
       "expo-status-bar",
       "expo-web-browser",
       "expo-image",
-      "expo-font"
+      "expo-font",
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "Nova PDKS, giriş ve çıkışınızı kaydetmek için kapıdaki QR kodu kamerayla okur.",
+          "microphonePermission": false,
+          "recordAudioAndroid": false
+        }
+      ]
     ],
     "android": {
       "package": "app.brightmarkwebrefresh.s8wfvr"
